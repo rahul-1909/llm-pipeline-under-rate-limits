@@ -127,7 +127,7 @@ The application provides five focused sections:
 - Overview: Motivation, 5-stage pipeline walkthrough, and core benchmark takeaways.
 - Try the assistant: Interactive testing interface with sample questions, passage viewer, and citation verification.
 - Results: Visual charts for latency percentiles, workload outcomes, and retrieval efficiency.
-- Request log: Searchable and filterable table of all 181 audited request logs with CSV export.
+- Request log: Searchable and filterable table of all 180 audited request logs with CSV export.
 - How it works and glossary: Architecture flow, calibrated stand-in simulation details, and plain-language definitions.
 
 ### 3. Download Benchmark Papers
