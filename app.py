@@ -182,7 +182,7 @@ if selected_page == "Overview":
     """)
 
     st.markdown("### What we found")
-    st.write("Key results measured from 181 audited runs:")
+    st.write("Key results measured from 180 audited runs:")
 
     c1, c2 = st.columns(2)
     with c1:
@@ -393,11 +393,11 @@ elif selected_page == "Results":
     st.write("Comparison of median latency across five tested scenarios.")
 
     latency_data = [
-        {"Scenario": "steady", "Badge": "[Simulated]", "Time until answer starts appearing (ms)": 204.6, "Time until answer is complete (ms)": 1133.0},
-        {"Scenario": "burst", "Badge": "[Simulated]", "Time until answer starts appearing (ms)": 34.5, "Time until answer is complete (ms)": 35.1},
-        {"Scenario": "sustained_overload", "Badge": "[Simulated]", "Time until answer starts appearing (ms)": 35.0, "Time until answer is complete (ms)": 35.1},
-        {"Scenario": "limit_halved", "Badge": "[Simulated]", "Time until answer starts appearing (ms)": 205.1, "Time until answer is complete (ms)": 1131.0},
-        {"Scenario": "steady_real", "Badge": "[Real: Groq]", "Time until answer starts appearing (ms)": 438.0, "Time until answer is complete (ms)": 1109.0}
+        {"Scenario": "steady", "Badge": "[Simulated]", "Time until answer starts appearing (ms)": 276.9, "Time until answer is complete (ms)": 577.1},
+        {"Scenario": "burst", "Badge": "[Simulated]", "Time until answer starts appearing (ms)": 581.3, "Time until answer is complete (ms)": 888.8},
+        {"Scenario": "sustained_overload", "Badge": "[Simulated]", "Time until answer starts appearing (ms)": 259.7, "Time until answer is complete (ms)": 567.2},
+        {"Scenario": "limit_halved", "Badge": "[Simulated]", "Time until answer starts appearing (ms)": 275.5, "Time until answer is complete (ms)": 577.2},
+        {"Scenario": "steady_real", "Badge": "[Real: Groq]", "Time until answer starts appearing (ms)": 638.4, "Time until answer is complete (ms)": 1045.0}
     ]
     lat_df = pd.DataFrame(latency_data)
 
@@ -410,16 +410,16 @@ elif selected_page == "Results":
         color_discrete_sequence=["#2563eb", "#059669"]
     )
     st.plotly_chart(fig_lat, use_container_width=True)
-    st.caption("What to take from this: Burst and overload scenarios show fast median times around 35 ms because rejected requests fail fast at the queue deadline without waiting for full generation.")
+    st.caption("What to take from this: Times cover successful requests only. Burst is slowest because requests queue behind each other.")
 
     st.markdown("### 2. Request Outcomes by Scenario")
     st.write("Number of requests that succeeded, were blocked by usage limits, or gave up waiting.")
 
     outcome_data = [
         {"Scenario": "steady", "Badge": "[Simulated]", "Succeeded": 12, "Blocked by usage limit": 0, "Gave up waiting": 0},
-        {"Scenario": "burst", "Badge": "[Simulated]", "Succeeded": 6, "Blocked by usage limit": 14, "Gave up waiting": 0},
-        {"Scenario": "sustained_overload", "Badge": "[Simulated]", "Succeeded": 11, "Blocked by usage limit": 22, "Gave up waiting": 0},
-        {"Scenario": "limit_halved", "Badge": "[Simulated]", "Succeeded": 12, "Blocked by usage limit": 0, "Gave up waiting": 0},
+        {"Scenario": "burst", "Badge": "[Simulated]", "Succeeded": 9, "Blocked by usage limit": 0, "Gave up waiting": 11},
+        {"Scenario": "sustained_overload", "Badge": "[Simulated]", "Succeeded": 12, "Blocked by usage limit": 0, "Gave up waiting": 21},
+        {"Scenario": "limit_halved", "Badge": "[Simulated]", "Succeeded": 8, "Blocked by usage limit": 0, "Gave up waiting": 4},
         {"Scenario": "daily_budget_exhausted", "Badge": "[Simulated]", "Succeeded": 0, "Blocked by usage limit": 10, "Gave up waiting": 0},
         {"Scenario": "steady_real", "Badge": "[Real: Groq]", "Succeeded": 7, "Blocked by usage limit": 13, "Gave up waiting": 0}
     ]
@@ -434,7 +434,7 @@ elif selected_page == "Results":
         color_discrete_sequence=["#059669", "#dc2626", "#d97706"]
     )
     st.plotly_chart(fig_out, use_container_width=True)
-    st.caption("What to take from this: Without request queueing and backoff, any traffic burst beyond 3 requests per minute encounters immediate rate-limit rejections.")
+    st.caption("What to take from this: Beyond about 3 requests per minute requests start failing, with rate-limit rejections on the real service and queue timeouts in the simulation.")
 
     st.markdown("### 3. Retrieval Settings: Quality vs Token Cost")
     st.write("How much text is retrieved compared to final answer correctness.")
@@ -467,7 +467,7 @@ elif selected_page == "Request log":
     st.markdown('<div class="caption-box">What am I looking at? A complete log of every audited request executed during the benchmarks.</div>', unsafe_allow_html=True)
 
     st.title("Request Log")
-    st.write("Search and filter all 181 audited request runs recorded in the benchmark database.")
+    st.write("Search and filter all 180 audited request runs recorded in the benchmark database.")
 
     if not benchmark_df.empty:
         # Filter controls
