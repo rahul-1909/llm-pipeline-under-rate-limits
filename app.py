@@ -210,8 +210,8 @@ if selected_page == "Overview":
     with c2:
         st.markdown("""
         <div class="stat-card">
-          <div class="stat-number">40% of the tokens</div>
-          <div class="stat-label">Equal answer quality. Small passages (1,061 tokens per question) achieved 100% correct answers, matching medium passages (2,642 tokens) while saving 60% of the input tokens.</div>
+          <div class="stat-number">41% of the tokens</div>
+          <div class="stat-label">Same share of correct, cited answers. Small and medium passages both scored 40% on 20 questions, with small passages using 895 input tokens per question against 2,209.</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -440,9 +440,9 @@ elif selected_page == "Results":
     st.write("How much text is retrieved compared to final answer correctness.")
 
     ret_data = [
-        {"Setting": "Small passages (200 words, 3 passages)", "Input tokens per request": 1061, "Answer accuracy (%)": 100.0},
-        {"Setting": "Medium passages (500 words, 4 passages)", "Input tokens per request": 2642, "Answer accuracy (%)": 100.0},
-        {"Setting": "Large passages (re-ranked)", "Input tokens per request": 6393, "Answer accuracy (%)": 93.3}
+        {"Setting": "Small passages (200 words, 3 passages)", "Input tokens per request": 897, "Answer accuracy (%)": 53.3},
+        {"Setting": "Medium passages (500 words, 4 passages)", "Input tokens per request": 2196, "Answer accuracy (%)": 53.3},
+        {"Setting": "Large passages (re-ranked)", "Input tokens per request": 2332, "Answer accuracy (%)": 46.7}
     ]
     r_df = pd.DataFrame(ret_data)
 
@@ -455,7 +455,7 @@ elif selected_page == "Results":
         color_continuous_scale="Blues"
     )
     st.plotly_chart(fig_ret, use_container_width=True)
-    st.caption("What to take from this: Small passages achieve identical accuracy to medium passages while saving 60 percent of the token cost.")
+    st.caption("What to take from this: On the 15 questions all three settings answered, small passages matched medium passages (53.3% correct and cited) with 59 percent fewer input tokens.")
 
     st.markdown("---")
     st.markdown("**Real vs simulated note:** Simulated runs used the local simulated model to benchmark heavy traffic patterns without exhausting the real account daily quota. Real runs were executed directly against Groq using qwen/qwen3.8-27b.")
