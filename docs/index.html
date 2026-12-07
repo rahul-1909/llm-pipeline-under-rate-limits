@@ -69,8 +69,8 @@
         <div class="p-3 bg-indigo-50 text-indigo-600 rounded-lg text-xl"><i class="fa-solid fa-check-double"></i></div>
         <div>
           <div class="text-xs font-medium text-slate-500 uppercase tracking-wider">Setting 1 Cost Efficiency</div>
-          <div class="text-xl font-bold text-slate-900 mt-0.5">40.1% <span class="text-xs font-normal text-slate-400">token cost</span></div>
-          <div class="text-xs text-indigo-600 font-medium mt-0.5">100% accuracy matches Setting 2</div>
+          <div class="text-xl font-bold text-slate-900 mt-0.5">40.5% <span class="text-xs font-normal text-slate-400">token cost</span></div>
+          <div class="text-xs text-indigo-600 font-medium mt-0.5">Same correct-and-cited score as Setting 2</div>
         </div>
       </div>
     </div>
@@ -121,7 +121,7 @@
           <div class="h-64">
             <canvas id="retrievalChart"></canvas>
           </div>
-          <p class="text-xs text-slate-500 mt-3 italic">Setting 1 (200w chunks, k=3) achieves 100% correct answers using only 1,061 tokens vs 2,642 in Setting 2.</p>
+          <p class="text-xs text-slate-500 mt-3 italic">On 20 questions, Settings 1 and 2 both scored 40% correct and cited using 895 vs 2,209 input tokens. Chart shows the common 15-question subset.</p>
         </div>
       </div>
 
@@ -365,7 +365,7 @@
           datasets: [
             {
               label: 'Input Tokens / Request',
-              data: [1061, 2642, 6393],
+              data: [897, 2196, 2332],
               backgroundColor: ['#10b981', '#3b82f6', '#ef4444'],
               yAxisID: 'y'
             }
