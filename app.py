@@ -27,6 +27,11 @@ st.set_page_config(
 # Custom CSS for clean reading experience: >=16px text, 900px max content width, generous spacing
 st.markdown("""
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap');
+    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif !important; font-weight: 600; letter-spacing: -0.01em; }
+    .stApp { background: #fbfaf7; }
+    .stButton > button[kind="primary"] { background: #c8431d; border-color: #c8431d; color: #fff; border-radius: 6px; }
     .block-container {
         max-width: 920px;
         padding-top: 2rem;
@@ -38,35 +43,35 @@ st.markdown("""
         font-size: 16px;
     }
     .caption-box {
-        background-color: #f1f5f9;
-        border-left: 4px solid #2563eb;
+        background-color: #f3f0e8;
+        border-left: 4px solid #c8431d;
         padding: 10px 14px;
         margin-bottom: 24px;
         font-size: 15px;
-        color: #334155;
+        color: #3b3d44;
     }
     .stat-card {
         background-color: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
+        border: 1px solid #e4dfd2;
+        border-radius: 6px;
         padding: 18px;
         margin-bottom: 12px;
     }
     .stat-number {
         font-size: 26px;
         font-weight: 700;
-        color: #1e3a8a;
+        color: #17181c;
         margin-bottom: 4px;
     }
     .stat-label {
         font-size: 14px;
-        color: #64748b;
+        color: #6b6d76;
         line-height: 1.4;
     }
     .badge-simulated {
         display: inline-block;
-        background-color: #f1f5f9;
-        color: #475569;
+        background-color: #f3f0e8;
+        color: #4a4c55;
         padding: 2px 8px;
         border-radius: 4px;
         font-size: 12px;
@@ -74,8 +79,8 @@ st.markdown("""
     }
     .badge-real {
         display: inline-block;
-        background-color: #dbeafe;
-        color: #1d4ed8;
+        background-color: #fde6dc;
+        color: #9a3412;
         padding: 2px 8px;
         border-radius: 4px;
         font-size: 12px;
@@ -83,14 +88,14 @@ st.markdown("""
     }
     .timeline-step {
         padding: 8px 12px;
-        border-left: 3px solid #cbd5e1;
+        border-left: 3px solid #d6d0c0;
         margin-left: 8px;
         margin-bottom: 8px;
         font-size: 15px;
     }
     .timeline-step.active {
-        border-left-color: #2563eb;
-        background-color: #f8fafc;
+        border-left-color: #c8431d;
+        background-color: #f3f0e8;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -407,7 +412,7 @@ elif selected_page == "Results":
         y=["Time until answer starts appearing (ms)", "Time until answer is complete (ms)"],
         barmode="group",
         labels={"value": "Duration (milliseconds)", "variable": "Metric"},
-        color_discrete_sequence=["#2563eb", "#059669"]
+        color_discrete_sequence=["#c8431d", "#059669"]
     )
     st.plotly_chart(fig_lat, use_container_width=True)
     st.caption("What to take from this: Times cover successful requests only. Burst is slowest because requests queue behind each other.")
